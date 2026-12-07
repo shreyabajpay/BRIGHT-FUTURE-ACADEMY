@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bright Future Academy</title>
+
+<style>
+/* ---------- BASIC STYLES ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7fb;
+  color: #26364a;
+  line-height: 1.6;
+}
+
+/* ---------- HEADER / MENU ---------- */
+header {
+  background: #142b4a;
+  padding: 15px;
+  text-align: center;
+}
+header h2 { color: white; margin-bottom: 10px; }
+
+nav button {
+  background: none;
+  border: none;
+  color: #e2eaf4;
+  padding: 8px 12px;
+  margin: 2px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+nav button:hover { background: #244c79; color: #e6ad45; }
+
+/* ---------- PAGE AREA ---------- */
+main { max-width: 1000px; margin: auto; padding: 20px; }
+
+.page { display: none; }          /* all pages hidden by default */
+.page.show { display: block; }    /* the active page is shown */
+
+h1, h2, h3 { color: #142b4a; margin: 10px 0; }
+p { color: #55657a; margin: 6px 0; }
+
+/* ---------- HOME PAGE ---------- */
+.hero {
+  background: #142b4a;
+  color: white;
+  padding: 40px 20px;
+  border-radius: 10px;
+  text-align: center;
+}
+.hero h1, .hero p { color: white; }
+
+.stats { display: flex; gap: 10px; margin: 20px 0; flex-wrap: wrap; }
+.stat {
+  flex: 1;
+  min-width: 120px;
+  background: white;
+  padding: 15px;
+  text-align: center;
+  border-radius: 8px;
+}
+
+/* ---------- CARDS ---------- */
+.cards { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 15px; }
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  width: 300px;
+  flex-grow: 1;
+}
+
+/* ---------- BUTTONS ---------- */
+.btn {
+  background: #e6ad45;
+  color: #142b4a;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+/* ---------- SEARCH AND FILTER ---------- */
+#searchInput {
+  width: 100%;
+  padding: 10px;
+  margin: 15px 0 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+.filter-btn {
+  background: white;
+  border: 1px solid #ccc;
+  padding: 6px 12px;
+  border-radius: 15px;
+  cursor: pointer;
+}
+.filter-btn.active { background: #142b4a; color: white; }
+.hidden { display: none; }
+
+/* ---------- TABLES ---------- */
+table { width: 100%; border-collapse: collapse; background: white; margin: 15px 0; }
+th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+th { background: #142b4a; color: white; }
+
+/* ---------- FORM ---------- */
+label { display: block; margin-top: 12px; font-weight: bold; }
+input[type="text"], input[type="email"], input[type="tel"],
+input[type="date"], select, textarea {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+#formMessage { color: green; font-weight: bold; }
+
+/* ---------- FOOTER ---------- */
+footer {
+  background: #142b4a;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= MENU ================= -->
+<header>
+  <h2>🏆 Bright Future Academy</h2>
+  <nav>
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('achievements')">Achievements</button>
+    <button onclick="showPage('gallery')">Gallery</button>
+    <button onclick="showPage('honor')">Honor Roll</button>
+    <button onclick="showPage('planning')">Planning</button>
+    <button onclick="showPage('contact')">Contact</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- ================= HOME PAGE ================= -->
+<div class="page show" id="home">
+  <div class="hero">
+    <h1>Celebrating Our Students’ Achievements</h1>
+    <p>From science labs to sports fields, our students keep raising the bar.</p>
+    <button class="btn" onclick="showPage('achievements')">Explore Achievements →</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><h2>120+</h2><p>Awards Won</p></div>
+    <div class="stat"><h2>35+</h2><p>Competitions</p></div>
+    <div class="stat"><h2>18</h2><p>State Medals</p></div>
+    <div class="stat"><h2>96%</h2><p>Board Pass Rate</p></div>
+  </div>
+
+  <h2>Student of the Month</h2>
+  <div class="card">
+    <h3>👩‍🔬 Aanya Sharma</h3>
+    <p>Class XII – Science</p>
+    <p>Secured first place at the National Science Innovation Fair for her low-cost water purification model.</p>
+  </div>
+</div>
+
+<!-- ================= ACHIEVEMENTS PAGE ================= -->
+<div class="page" id="achievements">
+  <h1>Student Achievements</h1>
+
+  <input type="text" id="searchInput" placeholder="Search achievements..." onkeyup="filterCards()">
+
+  <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
+  <button class="filter-btn" onclick="setFilter('science', this)">Science</button>
+  <button class="filter-btn" onclick="setFilter('sports', this)">Sports</button>
+  <button class="filter-btn" onclick="setFilter('technology', this)">Technology</button>
+  <button class="filter-btn" onclick="setFilter('arts', this)">Arts</button>
+  <button class="filter-btn" onclick="setFilter('academics', this)">Academics</button>
+
+  <div class="cards">
+    <div class="card achievement" data-category="science">
+      <h3>🔬 National Science Fair Winner</h3>
+      <p>Aanya Sharma – Class XII</p>
+      <p>Gold medal for a low-cost water purification model.</p>
+    </div>
+    <div class="card achievement" data-category="sports">
+      <h3>🏃 State Athletics Champion</h3>
+      <p>Rohan Verma – Class X</p>
+      <p>Won gold in the 400m sprint.</p>
+    </div>
+    <div class="card achievement" data-category="technology">
+      <h3>💻 Inter-School Hackathon</h3>
+      <p>Team Pixel – Class XI</p>
+      <p>Created a school bus tracking application.</p>
+    </div>
+    <div class="card achievement" data-category="arts">
+      <h3>🎨 National Art Competition</h3>
+      <p>Meera Iyer – Class IX</p>
+      <p>Won first prize for watercolor paintings.</p>
+    </div>
+    <div class="card achievement" data-category="academics">
+      <h3>🎤 Debate Championship</h3>
+      <p>Kabir Singh – Class XI</p>
+      <p>Awarded Best Speaker at an inter-state debate.</p>
+    </div>
+    <div class="card achievement" data-category="academics">
+      <h3>📐 Math Olympiad Top Ranker</h3>
+      <p>Ishita Patel – Class VIII</p>
+      <p>Secured an all-India top 10 rank.</p>
+    </div>
+  </div>
+
+  <p id="noResults" class="hidden">No matching achievements found.</p>
+</div>
+
+<!-- ================= GALLERY PAGE ================= -->
+<div class="page" id="gallery">
+  <h1>Photo Gallery</h1>
+  <p>Add your own pictures in an "images" folder next to this file.</p>
+
+  <div class="cards">
+    <div class="card"><img src="images/science-fair.jpg" alt="Science fair" width="100%"><h3>Science Fair</h3></div>
+    <div class="card"><img src="images/athletics.jpg" alt="Athletics meet" width="100%"><h3>Athletics Meet</h3></div>
+    <div class="card"><img src="images/hackathon.jpg" alt="Hackathon" width="100%"><h3>Hackathon</h3></div>
+    <div class="card"><img src="images/art.jpg" alt="Art exhibition" width="100%"><h3>Art Exhibition</h3></div>
+  </div>
+
+  <h2>Media Highlights</h2>
+  <div class="card">
+    <h3>🎬 Achievement Video</h3>
+    <video controls width="100%">
+      <source src="media/achievement-ceremony.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="card">
+    <h3>🎵 School Anthem</h3>
+    <audio controls>
+      <source src="media/school-anthem.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+</div>
+
+<!-- ================= HONOR ROLL PAGE ================= -->
+<div class="page" id="honor">
+  <h1>Honor Roll</h1>
+
+  <h2>Top Academic Performers – Term 1</h2>
+  <table>
+    <tr><th>Rank</th><th>Student</th><th>Class</th><th>Score</th></tr>
+    <tr><td>🥇 1</td><td>Aanya Sharma</td><td>XII</td><td>98.4%</td></tr>
+    <tr><td>🥈 2</td><td>Ishita Patel</td><td>VIII</td><td>97.8%</td></tr>
+    <tr><td>🥉 3</td><td>Kabir Singh</td><td>XI</td><td>96.9%</td></tr>
+    <tr><td>4</td><td>Meera Iyer</td><td>IX</td><td>96.2%</td></tr>
+    <tr><td>5</td><td>Rohan Verma</td><td>X</td><td>95.5%</td></tr>
+  </table>
+
+  <h2>Medal Tally</h2>
+  <table>
+    <tr><th>Category</th><th>Gold</th><th>Silver</th><th>Bronze</th><th>Total</th></tr>
+    <tr><td>Science &amp; Technology</td><td>5</td><td>3</td><td>2</td><td>10</td></tr>
+    <tr><td>Sports &amp; Athletics</td><td>6</td><td>4</td><td>5</td><td>15</td></tr>
+    <tr><td>Arts &amp; Culture</td><td>3</td><td>4</td><td>3</td><td>10</td></tr>
+    <tr><td>Debate &amp; Speaking</td><td>2</td><td>2</td><td>1</td><td>5</td></tr>
+    <tr><td>Mathematics</td><td>2</td><td>1</td><td>2</td><td>5</td></tr>
+    <tr><th>Overall</th><th>18</th><th>14</th><th>13</th><th>45</th></tr>
+  </table>
+</div>
+
+<!-- ================= PLANNING PAGE ================= -->
+<div class="page" id="planning">
+  <h1>Website Planning</h1>
+
+  <div class="cards">
+    <div class="card">
+      <h3>📋 User Requirements</h3>
+      <ul>
+        <li>Students want recognition.</li>
+        <li>Parents want an easy view of achievements.</li>
+        <li>Teachers need a way to nominate students.</li>
+        <li>Visitors need mobile-friendly navigation.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🎯 Objectives</h3>
+      <ul>
+        <li>Showcase student achievements.</li>
+        <li>Motivate students.</li>
+        <li>Present results in tables and images.</li>
+        <li>Allow nominations.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>💻 Website Type: Static</h3>
+      <p>No database or server code is needed, and it loads quickly.</p>
+    </div>
+  </div>
+
+  <h2>Sitemap</h2>
+  <ul>
+    <li>Home (Spotlight, Statistics)</li>
+    <li>Achievements (Search, Filters)</li>
+    <li>Gallery (Photos, Video, Audio)</li>
+    <li>Honor Roll (Tables)</li>
+    <li>Planning</li>
+    <li>Contact (Nomination Form)</li>
+  </ul>
+
+  <h2>Technologies Used</h2>
+  <p><strong>HTML</strong> – structure &nbsp; | &nbsp; <strong>CSS</strong> – design &nbsp; | &nbsp; <strong>JavaScript</strong> – interactivity</p>
+</div>
+
+<!-- ================= CONTACT PAGE ================= -->
+<div class="page" id="contact">
+  <h1>Contact Us</h1>
+  <div class="card">
+    <p><strong>School:</strong> Bright Future Academy</p>
+    <p><strong>Address:</strong> Civil Lines, Prayagraj, Uttar Pradesh, India</p>
+    <p><strong>Email:</strong> achievements@example.com</p>
+    <p><strong>Phone:</strong> +91 00000 00000</p>
+  </div>
+
+  <h2>Nominate a Student</h2>
+  <div class="card">
+    <form id="nominationForm" onsubmit="submitForm(event)">
+      <label>Your Name *</label>
+      <input type="text" required>
+
+      <label>Email *</label>
+      <input type="email" required>
+
+      <label>Phone</label>
+      <input type="tel">
+
+      <label>You are a</label>
+      <select>
+        <option>Teacher</option><option>Parent</option>
+        <option>Student</option><option>Other</option>
+      </select>
+
+      <label>Student Name *</label>
+      <input type="text" id="studentName" required>
+
+      <label>Class</label>
+      <select>
+        <option>VI</option><option>VII</option><option>VIII</option>
+        <option>IX</option><option>X</option><option>XI</option><option>XII</option>
+      </select>
+
+      <label>Category</label>
+      <select>
+        <option>Science</option><option>Sports</option><option>Technology</option>
+        <option>Arts</option><option>Academics</option>
+      </select>
+
+      <label>Date of Achievement</label>
+      <input type="date">
+
+      <label>Describe the Achievement *</label>
+      <textarea rows="4" required></textarea>
+
+      <label><input type="checkbox" required> The student’s guardian has agreed.</label>
+
+      <button type="submit" class="btn">Submit Nomination</button>
+      <button type="reset" class="btn">Clear</button>
+      <p id="formMessage"></p>
+    </form>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <h3>Bright Future Academy</h3>
+  <p>© 2026 Student Achievement Showcase</p>
+</footer>
+
+<script>
+/* ---------- 1. SWITCH BETWEEN PAGES ---------- */
+function showPage(pageId) {
+  var pages = document.querySelectorAll(".page");
+  for (var i = 0; i < pages.length; i++) {
+    pages[i].classList.remove("show");      // hide every page
+  }
+  document.getElementById(pageId).classList.add("show");  // show the chosen one
+  window.scrollTo(0, 0);
+}
+
+/* ---------- 2. SEARCH AND FILTER ACHIEVEMENTS ---------- */
+var selectedCategory = "all";
+
+function setFilter(category, clickedButton) {
+  selectedCategory = category;
+
+  // move the "active" look to the clicked button
+  var buttons = document.querySelectorAll(".filter-btn");
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].classList.remove("active");
+  }
+  clickedButton.classList.add("active");
+
+  filterCards();
+}
+
+function filterCards() {
+  var searchText = document.getElementById("searchInput").value.toLowerCase();
+  var cards = document.querySelectorAll(".achievement");
+  var visible = 0;
+
+  for (var i = 0; i < cards.length; i++) {
+    var card = cards[i];
+    var categoryMatch = (selectedCategory === "all" || card.dataset.category === selectedCategory);
+    var textMatch = card.textContent.toLowerCase().includes(searchText);
+
+    if (categoryMatch && textMatch) {
+      card.classList.remove("hidden");
+      visible++;
+    } else {
+      card.classList.add("hidden");
+    }
+  }
+
+  // show "No results" message if nothing matches
+  if (visible === 0) {
+    document.getElementById("noResults").classList.remove("hidden");
+  } else {
+    document.getElementById("noResults").classList.add("hidden");
+  }
+}
+
+/* ---------- 3. NOMINATION FORM ---------- */
+function submitForm(event) {
+  event.preventDefault();   // stop the page from reloading
+  var name = document.getElementById("studentName").value;
+  document.getElementById("formMessage").textContent =
+    "Thank you! The nomination for " + name + " has been submitted (demo).";
+  document.getElementById("nominationForm").reset();
+}
+</script>
+
+</body>
+</html>
